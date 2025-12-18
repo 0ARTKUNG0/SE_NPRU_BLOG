@@ -1,0 +1,23 @@
+/* Home Page Styles */
+
+/* Post card hover effect */
+.post-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Ensure post cards are properly styled */
+.post-card .card-body {
+  padding: 2rem;
+}
+
+.post-card figure img {
+  transition: transform 0.3s ease;
+}
+
+.post-card:hover figure img {
+  transform: scale(1.05);
+}

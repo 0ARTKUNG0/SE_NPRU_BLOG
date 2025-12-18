@@ -1,0 +1,17 @@
+/* Post Detail Page Styles */
+
+/* Post content styling */
+.prose {
+  max-width: none;
+}
+
+.prose p {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+/* Image styling in post detail */
+.post-detail-image {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}

@@ -1,0 +1,245 @@
+{
+	"info": {
+		"_postman_id": "blog-api-collection",
+		"name": "MERN Blog API",
+		"description": "API collection for testing the MERN Stack Blog backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5000/api/v1"
+		}
+	],
+	"item": [
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/user/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["user", "register"]
+						}
+					}
+				},
+				{
+					"name": "Login User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/user/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["user", "login"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Posts",
+			"item": [
+				{
+					"name": "Create Post 1 - React and Vite",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Getting Started with React and Vite\",\n    \"summary\": \"Learn how to build modern web applications using React with Vite for lightning-fast development.\",\n    \"content\": \"React combined with Vite provides an excellent development experience. Vite offers instant server start, lightning-fast HMR (Hot Module Replacement), and optimized builds. In this post, we will explore how to set up a React project with Vite and leverage its powerful features for building modern web applications.\",\n    \"coverImage\": \"https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&h=400&fit=crop\",\n    \"author\": \"admin\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/posts/posts",
+							"host": ["{{baseUrl}}"],
+							"path": ["posts", "posts"]
+						}
+					}
+				},
+				{
+					"name": "Create Post 2 - TailwindCSS",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Mastering TailwindCSS for Rapid UI Development\",\n    \"summary\": \"Discover the power of utility-first CSS with TailwindCSS and how it can speed up your frontend development.\",\n    \"content\": \"TailwindCSS is a utility-first CSS framework that allows you to build custom designs without leaving your HTML. It provides low-level utility classes that let you build completely custom designs without ever leaving your HTML. Learn how to leverage Tailwind's responsive design system and create beautiful, maintainable user interfaces.\",\n    \"coverImage\": \"https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=800&h=400&fit=crop\",\n    \"author\": \"developer\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/posts/posts",
+							"host": ["{{baseUrl}}"],
+							"path": ["posts", "posts"]
+						}
+					}
+				},
+				{
+					"name": "Create Post 3 - DaisyUI",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Building Responsive Layouts with DaisyUI\",\n    \"summary\": \"Explore DaisyUI components and learn how to create beautiful, responsive layouts with minimal effort.\",\n    \"content\": \"DaisyUI is a component library built on top of TailwindCSS that provides pre-designed components like buttons, cards, modals, and more. It helps you build professional-looking interfaces quickly while maintaining the flexibility of Tailwind. This guide will show you how to use DaisyUI components effectively in your projects.\",\n    \"coverImage\": \"https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=400&fit=crop\",\n    \"author\": \"admin\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/posts/posts",
+							"host": ["{{baseUrl}}"],
+							"path": ["posts", "posts"]
+						}
+					}
+				},
+				{
+					"name": "Create Post 4 - State Management",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"State Management in Modern React Applications\",\n    \"summary\": \"Understanding different approaches to state management in React, from useState to Context API.\",\n    \"content\": \"State management is crucial in React applications. From simple component state with useState to global state management with Context API, there are various approaches to manage your application state. This post explores different state management patterns and when to use each approach for optimal application architecture.\",\n    \"coverImage\": \"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=400&fit=crop\",\n    \"author\": \"developer\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/posts/posts",
+							"host": ["{{baseUrl}}"],
+							"path": ["posts", "posts"]
+						}
+					}
+				},
+				{
+					"name": "Get All Posts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/posts/postsall",
+							"host": ["{{baseUrl}}"],
+							"path": ["posts", "postsall"]
+						}
+					}
+				},
+				{
+					"name": "Get Post by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/posts/posts/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["posts", "posts", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "REPLACE_WITH_POST_ID"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Posts by Author",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/posts/posts/:author",
+							"host": ["{{baseUrl}}"],
+							"path": ["posts", "posts", ":author"],
+							"variable": [
+								{
+									"key": "author",
+									"value": "admin"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Post",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Updated Post Title\",\n    \"content\": \"Updated content for the post\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/posts/posts/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["posts", "posts", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "REPLACE_WITH_POST_ID"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Post",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/posts/posts/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["posts", "posts", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "REPLACE_WITH_POST_ID"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,17 @@
+/* Auth Pages (Login/Register) Styles */
+
+/* Centered card animation */
+.auth-card {
+  animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
