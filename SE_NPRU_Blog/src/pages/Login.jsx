@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { authService } from '../services/auth.mock';
+import AuthService from '../services/authentication.service';
 import Swal from 'sweetalert2';
+import { UserContext } from '../context/user.context.jsx';
 
 const Login = () => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
+  const { setUserInfo } = useContext(UserContext);
+  const [user, setUser] = useState({
     username: '',
     password: ''
   });
@@ -13,7 +15,7 @@ const Login = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setUser(prev => ({
       ...prev,
       [name]: value
     }));
@@ -24,17 +26,18 @@ const Login = () => {
     setIsLoading(true);
 
     try {
-      authService.login(formData.username, formData.password);
-      
-      await Swal.fire({
-        title: 'Welcome!',
-        text: `Login successful! Welcome back, ${formData.username}`,
-        icon: 'success',
-        timer: 1500,
-        showConfirmButton: false
-      });
-
-      navigate('/');
+      const response = await AuthService.login(user.username, user.password);
+      if (response.status === 200) {
+        setUserInfo({ id: response.data.id, username: response.data.username, accessToken: response.data.accessToken });
+        await Swal.fire({
+          title: 'Welcome!',
+          text: `Login successful! Welcome back, ${user.username}`,
+          icon: 'success',
+          timer: 1500,
+          showConfirmButton: false
+        });
+        navigate('/');
+      }
     } catch (error) {
       Swal.fire({
         title: 'Error!',
@@ -64,7 +67,7 @@ const Login = () => {
                 <input
                   type="text"
                   name="username"
-                  value={formData.username}
+                  value={user.username}
                   onChange={handleChange}
                   placeholder="Enter your username"
                   className="input input-bordered w-full"
@@ -80,7 +83,7 @@ const Login = () => {
                 <input
                   type="password"
                   name="password"
-                  value={formData.password}
+                  value={user.password}
                   onChange={handleChange}
                   placeholder="Enter your password"
                   className="input input-bordered w-full"

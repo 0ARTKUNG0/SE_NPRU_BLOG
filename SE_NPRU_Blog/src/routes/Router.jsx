@@ -7,11 +7,13 @@ import Login from "../pages/Login";
 import NotFound from "../pages/NotFound";
 import PostDetail from "../pages/PostDetail";
 import Register from "../pages/Register";
-import { authService } from "../services/auth.mock";
+import { UserContext } from "../context/user.context.jsx";
+import { useContext } from "react";
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
-    const isAuthenticated = authService.isAuthenticated();
+    const { userInfo } = useContext(UserContext);
+    const isAuthenticated = userInfo?.accessToken ? true : false;
     
     if (!isAuthenticated) {
         return <Navigate to="/login" replace />;
@@ -22,7 +24,8 @@ const ProtectedRoute = ({ children }) => {
 
 // Guest Route Component (redirect to home if already logged in)
 const GuestRoute = ({ children }) => {
-    const isAuthenticated = authService.isAuthenticated();
+    const { userInfo } = useContext(UserContext);
+    const isAuthenticated = userInfo?.accessToken ? true : false;
     
     if (isAuthenticated) {
         return <Navigate to="/" replace />;

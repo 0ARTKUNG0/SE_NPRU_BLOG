@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { authService } from '../services/auth.mock';
+import AuthService from '../services/authentication.service';
 import Swal from 'sweetalert2';
 
 const Register = () => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
+  const [user , setUser] = useState({
     username: '',
     password: '',
     confirmPassword: ''
@@ -14,7 +14,7 @@ const Register = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setUser(prev => ({
       ...prev,
       [name]: value
     }));
@@ -26,21 +26,20 @@ const Register = () => {
 
     try {
       // Validate passwords match
-      if (formData.password !== formData.confirmPassword) {
+      if (user.password !== user.confirmPassword) {
         throw new Error('Passwords do not match');
       }
-
-      authService.register(formData.username, formData.password);
-      
-      await Swal.fire({
-        title: 'Success!',
-        text: `Registration successful! Welcome, ${formData.username}`,
-        icon: 'success',
-        timer: 1500,
-        showConfirmButton: false
-      });
-
-      navigate('/');
+      const response = await AuthService.register(user.username, user.password);
+      if (response.status === 200) {
+        Swal.fire({
+          title: 'Success!',
+          text: `Registration successful! Welcome, ${user.username}`,
+          icon: 'success',
+          timer: 1500,
+          showConfirmButton: false
+        });
+        navigate('/login');
+      }
     } catch (error) {
       Swal.fire({
         title: 'Error!',
@@ -70,7 +69,7 @@ const Register = () => {
                 <input
                   type="text"
                   name="username"
-                  value={formData.username}
+                  value={user.username}
                   onChange={handleChange}
                   placeholder="Choose a username"
                   className="input input-bordered w-full"
@@ -90,7 +89,7 @@ const Register = () => {
                 <input
                   type="password"
                   name="password"
-                  value={formData.password}
+                  value={user.password}
                   onChange={handleChange}
                   placeholder="Choose a password"
                   className="input input-bordered w-full"
@@ -110,7 +109,7 @@ const Register = () => {
                 <input
                   type="password"
                   name="confirmPassword"
-                  value={formData.confirmPassword}
+                  value={user.confirmPassword}
                   onChange={handleChange}
                   placeholder="Confirm your password"
                   className="input input-bordered w-full"

@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
 
 const Post = ({ PostDetail, index = 0 }) => {
-  const { id, title, cover, author, createdAt, summary } = PostDetail;
+  const { _id, title, coverImage, author, createdAt, summary } = PostDetail;
+  
+  // Handle author being either an object or string
+  const authorName = typeof author === 'object' ? author?.username : author;
   
   const formatDate = (dateString) => {
     const date = new Date(dateString);
@@ -20,7 +23,7 @@ const Post = ({ PostDetail, index = 0 }) => {
     >
       <figure className="lg:w-2/5">
         <img
-          src={cover}
+          src={coverImage}
           alt={title}
           className="w-full h-64 lg:h-full object-cover"
         />
@@ -30,13 +33,13 @@ const Post = ({ PostDetail, index = 0 }) => {
           {title}
         </h2>
         <p className="text-sm text-base-content opacity-70 mb-2">
-          <strong>Author:</strong> {author} | <strong>Published:</strong> {formatDate(createdAt)}
+          <strong>Author:</strong> {authorName} | <strong>Published:</strong> {formatDate(createdAt)}
         </p>
         <p className="text-base-content opacity-80 flex-grow">
           {summary}
         </p>
         <div className={`card-actions justify-end mt-4 ${isEven ? 'lg:flex-row-reverse' : ''}`}>
-          <Link to={`/posts/${id}`} className="btn btn-primary">
+          <Link to={`/posts/${_id}`} className="btn btn-primary">
             Read More
           </Link>
         </div>

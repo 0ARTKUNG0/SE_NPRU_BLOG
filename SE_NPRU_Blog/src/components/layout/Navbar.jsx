@@ -1,11 +1,11 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { authService } from '../../services/auth.mock';
+import { useContext } from 'react';
 import Swal from 'sweetalert2';
+import { UserContext } from '../../context/user.context.jsx';
 
 const Navbar = () => {
   const navigate = useNavigate();
-  const currentUser = authService.getCurrentUser();
-  const isAuthenticated = authService.isAuthenticated();
+  const { userInfo, logout } = useContext(UserContext);
 
   const handleLogout = () => {
     Swal.fire({
@@ -19,7 +19,7 @@ const Navbar = () => {
       cancelButtonText: 'Cancel'
     }).then((result) => {
       if (result.isConfirmed) {
-        authService.logout();
+        logout();
         Swal.fire({
           title: 'Logged out!',
           text: 'You have been logged out successfully.',
@@ -32,17 +32,6 @@ const Navbar = () => {
     });
   };
 
-  const guestMenuItems = [
-    { link: "/login", label: "Login", shortLabel: "Login", className: "btn btn-xs sm:btn-sm btn-primary" },
-    { link: "/register", label: "Register", shortLabel: "Register", className: "btn btn-xs sm:btn-sm btn-secondary" },
-  ];
-
-  const authenticatedMenuItems = [
-    { link: "/posts/create", label: "Create new post", shortLabel: "Create", className: "btn btn-xs sm:btn-sm btn-success" },
-  ];
-
-  const menuItems = isAuthenticated ? authenticatedMenuItems : guestMenuItems;
-
   return (
     <nav className="navbar bg-base-300 shadow-lg">
       <div className="container mx-auto px-4 flex justify-between items-center">
@@ -53,29 +42,27 @@ const Navbar = () => {
           </Link>
         </div>
         
-        <div className="flex-none ml-auto">
-          <ul className="menu menu-horizontal px-0 sm:px-1 gap-1 sm:gap-2">
-            {menuItems.map((item) => (
-              <li key={item.link}>
-                <Link to={item.link} className={item.className}>
-                  <span className="hidden sm:inline">{item.label}</span>
-                  <span className="sm:hidden">{item.shortLabel}</span>
-                </Link>
-              </li>
-            ))}
-            {isAuthenticated && (
-              <li>
-                <button 
-                  onClick={handleLogout} 
-                  className="btn btn-xs sm:btn-sm btn-error"
-                >
-                  <span className="hidden sm:inline">Logout ({currentUser?.username})</span>
-                  <span className="sm:hidden">Logout</span>
-                </button>
-              </li>
-            )}
-          </ul>
-        </div>
+        {/* Show when user is logged in */}
+        {userInfo?.accessToken ? (
+          <div className="navbar-end space-x-2">
+            <Link className="btn" to="/posts/create">
+              create a new post
+            </Link>
+            <button className="btn" onClick={handleLogout}>
+              Logout ({userInfo?.username})
+            </button>
+          </div>
+        ) : (
+          /* Show when user is NOT logged in */
+          <div className="navbar-end space-x-2">
+            <Link className="btn" to="/login">
+              Login
+            </Link>
+            <Link className="btn" to="/register">
+              Register
+            </Link>
+          </div>
+        )}
       </div>
     </nav>
   );

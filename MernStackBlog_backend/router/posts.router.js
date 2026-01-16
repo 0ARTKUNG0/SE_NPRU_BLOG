@@ -1,19 +1,41 @@
 const express = require("express");
 const router = express.Router();
 const postController = require("../controllers/post.controller");
+const authJwt = require("../middleware/authjwt.middleware");
+const fileMiddleware = require("../middleware/file.middleware");
 
-//create http://localhost:5000/api/v1/posts
-router.post("/", postController.createPost);
-//getall http://localhost:5000/api/v1/postsall
+// Create post with file upload
+// POST http://localhost:5000/api/v1/posts
+router.post("/", 
+    authJwt.vertifyToken, 
+    fileMiddleware.upload, 
+    fileMiddleware.uploadToFirebase, 
+    postController.createPost
+);
+
+// Get all posts
+// GET http://localhost:5000/api/v1/posts/postsall
 router.get("/postsall", postController.getAllPosts);
-//getbyid http://localhost:5000/api/v1/posts/:id
+
+// Get post by ID
+// GET http://localhost:5000/api/v1/posts/id/:id
 router.get("/id/:id", postController.getByIdPost);
-//getbyauthor http://localhost:5000/api/v1/posts/:author
+
+// Get posts by author
+// GET http://localhost:5000/api/v1/posts/author/:author
 router.get("/author/:author", postController.getByAuthorPost);
-//update http://localhost:5000/api/v1/posts/:id
-router.put("/updateid/:id", postController.updatePost);
-//delete http://localhost:5000/api/v1/posts/:id
-router.delete("/deleteid/:id", postController.deletePost);
+
+// Update post with file upload
+// PUT http://localhost:5000/api/v1/posts/updateid/:id
+router.put("/updateid/:id", 
+    authJwt.vertifyToken, 
+    fileMiddleware.upload, 
+    fileMiddleware.uploadToFirebase, 
+    postController.updatePost
+);
+
+// Delete post
+// DELETE http://localhost:5000/api/v1/posts/deleteid/:id
+router.delete("/deleteid/:id", authJwt.vertifyToken, postController.deletePost);
 
 module.exports = router;
-

@@ -52,7 +52,13 @@ exports.login = async (req, res) => {
             return res.status(500).send({message: "Internal server error: Authentication failed"});
         }
         //5 send token to client
-        res.send({message: "User logged in successfully", accessToken: token});
+        //5 send token to client
+        res.send({
+            message: "User logged in successfully", 
+            accessToken: token,
+            username: userDoc.username,
+            id: userDoc._id
+        });
     });
         } catch (error) {
         res.status(500).send({message:error || "something occurred while login"});
